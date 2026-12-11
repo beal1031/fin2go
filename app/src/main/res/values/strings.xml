@@ -140,4 +140,69 @@
 
     <!-- Crossed-out cloud in the top bar while the server cannot be reached; read out by screen readers -->
     <string name="offline">Offline, only downloads</string>
+
+    <!-- Settings page, opened from the profile menu -->
+    <string name="settings">Settings</string>
+    <string name="settings_playback">Playback</string>
+    <string name="settings_mode_strict">Downloads only</string>
+    <string name="settings_mode_strict_text">Only downloaded movies and episodes can be played.</string>
+    <string name="settings_mode_moderate">Download first</string>
+    <string name="settings_mode_moderate_text">A tap starts the download, playback begins when it is done.</string>
+    <string name="settings_mode_off">Streaming</string>
+    <string name="settings_mode_off_text">Downloaded ones are preferred, otherwise it plays from the server.</string>
+    <string name="settings_downloads">Downloads</string>
+    <string name="settings_mobile_data">Use mobile data</string>
+    <string name="settings_mobile_data_text">Download without Wi-Fi too.</string>
+    <string name="settings_storage_limit">Storage limit</string>
+    <string name="settings_storage_limit_text">When it is reached, nothing new is downloaded.</string>
+    <string name="settings_auto_delete">Delete watched automatically</string>
+    <string name="settings_auto_delete_text">Watched downloads are removed from the phone.</string>
+    <!-- Storage limit, e.g. 20 GB -->
+    <string name="settings_storage_limit_value" translatable="false">%1$d GB</string>
+    <!-- Storage of the downloads: used of the limit, and free space; e.g. 12 GB of 20 GB used · 87 GB free on the phone -->
+    <string name="settings_storage_usage">%1$s of %2$s used · %3$s free on the phone</string>
+    <!-- Shown when the limit is set below what is already downloaded; %1$s is e.g. 12 GB -->
+    <string name="settings_storage_blocked">%1$s are downloaded or still loading. For a lower limit, delete downloads first.</string>
+    <string name="settings_manage_downloads">Manage downloads</string>
+
+    <!-- Page "Manage downloads", opened from the settings -->
+    <string name="downloads_empty">There are no downloads on this phone.</string>
+    <!-- Number of downloaded episodes and their size, e.g. 3 episodes · 4.2 GB -->
+    <plurals name="downloads_episodes_size">
+        <item quantity="one">%1$d episode · %2$s</item>
+        <item quantity="other">%1$d episodes · %2$s</item>
+    </plurals>
+    <string name="downloads_delete_all">Delete all downloads</string>
+    <string name="downloads_delete_all_title">Delete all downloads?</string>
+    <!-- %1$s is the size of all downloads, e.g. 12 GB -->
+    <string name="downloads_delete_all_text">Everything downloaded will be removed from this phone, %1$s together.</string>
+    <!-- Series and season in the delete question, e.g. Caminandes, Season 2 -->
+    <string name="downloads_series_season" translatable="false">%1$s, %2$s</string>
+    <!-- Episode number and size on the page "Manage downloads", e.g. S1:E3 · 1.2 GB -->
+    <string name="downloads_episode_size" translatable="false">%1$s · %2$s</string>
+
+    <!-- Notification when a download does not start because the phone is too full; %1$s is the title, %2$s its size -->
+    <string name="download_no_space_title">Not enough storage</string>
+    <string name="download_no_space_text">%1$s (%2$s) does not fit on the phone. Free up space or delete downloads in the settings.</string>
+    <!-- Below the storage bar while downloads still load; %1$s is e.g. 4.3 GB -->
+    <string name="settings_storage_pending">Of which %1$s still loading</string>
+    <!-- Notification when the phone is full and the size of the file is unknown; %1$s is the title -->
+    <string name="download_no_space_text_unknown_size">%1$s does not fit on the phone. Free up space or delete downloads in the settings.</string>
+
+    <!-- Question when only some episodes of a season fit on the phone; %1$d fit of %2$d -->
+    <plurals name="download_season_partial_title">
+        <item quantity="one">Only %1$d of %2$d episodes fits</item>
+        <item quantity="other">Only %1$d of %2$d episodes fit</item>
+    </plurals>
+    <plurals name="download_season_partial_text">
+        <item quantity="one">Download this one? There is no room on the phone for the others.</item>
+        <item quantity="other">Download these %1$d? There is no room on the phone for the others.</item>
+    </plurals>
+    <!-- When none of the episodes fits; %1$d is their number -->
+    <string name="download_season_none_title">No room on the phone</string>
+    <plurals name="download_season_none_text">
+        <item quantity="one">The episode does not fit. Free up space or delete downloads in the settings.</item>
+        <item quantity="other">None of the %1$d episodes fits. Free up space or delete downloads in the settings.</item>
+    </plurals>
+    <string name="ok" translatable="false">OK</string>
 </resources>

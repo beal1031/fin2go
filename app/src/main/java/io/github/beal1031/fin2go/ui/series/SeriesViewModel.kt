@@ -3,6 +3,7 @@ package io.github.beal1031.fin2go.ui.series
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.beal1031.fin2go.data.download.DownloadLabel
 import io.github.beal1031.fin2go.data.download.DownloadRepository
 import io.github.beal1031.fin2go.data.download.DownloadState
 import io.github.beal1031.fin2go.data.media.EpisodeDetails
@@ -33,6 +34,11 @@ data class SeriesState(
     val selectedSeason: Int? = null,
     /** The download button of the chosen season; null when there is nothing to download or delete. */
     val seasonDownload: SeasonDownload? = null,
+    /**
+     * How many of the missing episodes of the chosen season fit on the phone, in order;
+     * checked when the download question opens, null until then.
+     */
+    val seasonFitting: Int? = null,
 )
 
 /**
@@ -203,9 +209,27 @@ class SeriesViewModel(
         }
     }
 
-    /** Downloads all unwatched episodes of the chosen season that are not on the phone yet. */
+    /** Checks how many of the missing episodes of the chosen season fit on the phone, for the question. */
+    fun checkSeasonSpace() {
+        val missing = state.value.seasonDownload?.missing ?: return
+        _state.update { it.copy(seasonFitting = null) }
+        viewModelScope.launch {
+            val fitting = downloads.fitting(missing.map { it.sizeBytes })
+            _state.update { it.copy(seasonFitting = fitting) }
+        }
+    }
+
+    /**
+     * Downloads the unwatched episodes of the chosen season that are not on the phone yet;
+     * when not all fit, only the first ones that do (see [checkSeasonSpace]).
+     */
     fun downloadSeason() {
-        state.value.seasonDownload?.missing?.forEach { downloads.start(it.id) }
+        val seriesTitle = state.value.series?.title
+        val missing = state.value.seasonDownload?.missing ?: return
+        missing.take(state.value.seasonFitting ?: missing.size).forEach {
+            val label = DownloadLabel(it.title, seriesId, seriesTitle, it.seasonNumber, it.episodeNumber, it.sizeBytes)
+            downloads.start(it.id, label)
+        }
     }
 
     /** Stops all downloads of the chosen season that are still waiting or loading. Finished ones stay. */

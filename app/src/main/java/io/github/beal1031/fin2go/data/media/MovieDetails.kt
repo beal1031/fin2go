@@ -21,4 +21,6 @@ data class MovieDetails(
     val remainingMinutes: Int? = null,
     /** Fully watched. Watched and started again counts as started. */
     val watched: Boolean = false,
+    /** Size of the video file, so the space can be checked before it is downloaded. */
+    val sizeBytes: Long? = null,
 )

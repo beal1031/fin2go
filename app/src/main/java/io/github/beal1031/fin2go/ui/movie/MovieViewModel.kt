@@ -3,6 +3,7 @@ package io.github.beal1031.fin2go.ui.movie
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.beal1031.fin2go.data.download.DownloadLabel
 import io.github.beal1031.fin2go.data.download.DownloadRepository
 import io.github.beal1031.fin2go.data.download.DownloadState
 import io.github.beal1031.fin2go.data.media.MediaRepository
@@ -36,7 +37,10 @@ class MovieViewModel(application: Application, private val movieId: String) : An
     val download: StateFlow<DownloadState> = downloads.state(movieId)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DownloadState.NotDownloaded)
 
-    fun startDownload() = downloads.start(movieId)
+    fun startDownload() = downloads.start(
+        movieId,
+        DownloadLabel(title = state.value.movie?.title.orEmpty(), sizeBytes = state.value.movie?.sizeBytes),
+    )
 
     fun cancelDownload() {
         viewModelScope.launch { downloads.cancel(movieId) }

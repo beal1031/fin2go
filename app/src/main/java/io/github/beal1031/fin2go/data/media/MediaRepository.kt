@@ -240,6 +240,8 @@ class MediaRepository(context: Context) {
             progress = startedRuntime?.let { (position.toFloat() / it).coerceIn(0f, 1f) },
             remainingMinutes = startedRuntime?.let { minutes(it - position).coerceAtLeast(1) },
             watched = startedRuntime == null && userData?.played == true,
+            // The server sends the file with every single item it is asked for.
+            sizeBytes = mediaSources?.firstOrNull()?.size,
         )
     }
 
@@ -331,6 +333,7 @@ class MediaRepository(context: Context) {
         val seriesPosterTag = seriesPrimaryImageTag
         return EpisodePageDetails(
             episode = episode,
+            seriesId = seriesId?.toString(),
             seriesTitle = seriesName?.takeIf { it.isNotBlank() },
             backdropUrl = ownImage ?: seriesBackdrop,
             posterUrl = if (seriesId != null && seriesPosterTag != null) {

@@ -1,5 +1,6 @@
 package io.github.beal1031.fin2go
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.WindowManager
@@ -19,10 +20,16 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.beal1031.fin2go.ui.AppNavigation
 import io.github.beal1031.fin2go.ui.login.LoginScreen
 import io.github.beal1031.fin2go.ui.theme.Fin2goTheme
+import kotlinx.coroutines.flow.MutableStateFlow
 
 class MainActivity : ComponentActivity() {
+    /** The page a tapped notification asks for, until the navigation has opened it. */
+    private val openRequest = MutableStateFlow<OpenRequest?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Only at a real start: after the app was recreated, the page is already open.
+        if (savedInstanceState == null) openRequest.value = OpenRequest.from(intent)
         // Light icons in the status and navigation bar, because the app is always dark.
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
@@ -38,6 +45,7 @@ class MainActivity : ComponentActivity() {
                 val state by appViewModel.state.collectAsState()
                 // Only checked while the app is visible.
                 val serverReachable by appViewModel.serverReachable.collectAsStateWithLifecycle()
+                val request by openRequest.collectAsState()
 
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     // consumeWindowInsets: the bars handled here are not added again by imePadding.
@@ -57,10 +65,18 @@ class MainActivity : ComponentActivity() {
                             systemBarsPadding = innerPadding,
                             statusBarHeight = innerPadding.calculateTopPadding(),
                             offline = !serverReachable,
+                            openRequest = request,
+                            onOpenRequestHandled = { openRequest.value = null },
                         )
                     }
                 }
             }
         }
+    }
+
+    /** A notification was tapped while the app was already running. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        OpenRequest.from(intent)?.let { openRequest.value = it }
     }
 }

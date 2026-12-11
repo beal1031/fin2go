@@ -122,7 +122,10 @@ fun SeriesScreen(
             viewModel.setSeasonWatched(season, watched)
         },
         confirmingSeasonDownload = confirmingSeasonDownload,
-        onAskSeasonDownload = { confirmingSeasonDownload = true },
+        onAskSeasonDownload = {
+            viewModel.checkSeasonSpace()
+            confirmingSeasonDownload = true
+        },
         onDismissSeasonDownload = { confirmingSeasonDownload = false },
         onDownloadSeason = {
             confirmingSeasonDownload = false
@@ -202,6 +205,7 @@ fun SeriesContent(
     if (confirmingSeasonDownload && seasonDownload != null && season != null) {
         SeasonDownloadDialog(
             download = seasonDownload,
+            fitting = state.seasonFitting,
             season = season,
             onDownload = onDownloadSeason,
             onCancel = onCancelSeasonDownloads,
@@ -456,10 +460,13 @@ private fun NumberTile(
 /**
  * The question of the season's download button, depending on its state: download the missing unwatched episodes
  * (with their number and size), cancel the running downloads, or delete the downloaded episodes.
+ * When only [fitting] of the missing episodes fit on the phone, it offers to download just those; when none fits,
+ * it only says so.
  */
 @Composable
 private fun SeasonDownloadDialog(
     download: SeasonDownload,
+    fitting: Int?,
     season: Int,
     onDownload: () -> Unit,
     onCancel: () -> Unit,
@@ -471,6 +478,26 @@ private fun SeasonDownloadDialog(
     when (download.state) {
         DownloadState.NotDownloaded -> {
             val count = download.missing.size
+            if (fitting == 0) {
+                AlertDialog(
+                    onDismissRequest = onDismiss,
+                    title = { Text(stringResource(R.string.download_season_none_title)) },
+                    text = { Text(pluralStringResource(R.plurals.download_season_none_text, count, count)) },
+                    confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok)) } },
+                )
+                return
+            }
+            if (fitting != null && fitting < count) {
+                ConfirmDialog(
+                    title = pluralStringResource(R.plurals.download_season_partial_title, fitting, fitting, count),
+                    text = pluralStringResource(R.plurals.download_season_partial_text, fitting, fitting),
+                    confirm = stringResource(R.string.download_start),
+                    dismiss = stringResource(R.string.cancel),
+                    onConfirm = rememberNotificationPermission(onDownload),
+                    onDismiss = onDismiss,
+                )
+                return
+            }
             // Only when the server knows the size of every episode, so the total is not too small.
             val size = download.missing.map { it.sizeBytes }.takeIf { sizes -> sizes.all { it != null } }
                 ?.sumOf { it ?: 0L }
@@ -699,6 +726,7 @@ private fun SeriesPreview(
                     AppTopBar(
                         userName = "sen",
                         profileImageUrl = PreviewImage.PROFILE.url,
+                        onOpenSettings = {},
                         onSignOut = {},
                         onBack = {},
                         onPicture = true,
@@ -825,6 +853,24 @@ private fun SeriesSeasonDownloadedPreview() =
 @Composable
 private fun SeriesSeasonDownloadQuestionPreview() = SeriesPreview(
     seasonWithDownload(SeasonDownload(DownloadState.NotDownloaded, missing = missingEpisodes)),
+    confirmingSeasonDownload = true,
+)
+
+@Preview(name = "11e Question: only some episodes fit", showSystemUi = true, device = PREVIEW_PHONE)
+@Preview(name = "11f German", showSystemUi = true, device = PREVIEW_PHONE, locale = "de")
+@Preview(name = "11g French", showSystemUi = true, device = PREVIEW_PHONE, locale = "fr")
+@Preview(name = "11h Luxembourgish", showSystemUi = true, device = PREVIEW_PHONE, locale = "lb")
+@Composable
+private fun SeriesSeasonPartlyFitsPreview() = SeriesPreview(
+    seasonWithDownload(SeasonDownload(DownloadState.NotDownloaded, missing = missingEpisodes)).copy(seasonFitting = 1),
+    confirmingSeasonDownload = true,
+)
+
+@Preview(name = "11i Question: no episode fits", showSystemUi = true, device = PREVIEW_PHONE)
+@Preview(name = "11j German", showSystemUi = true, device = PREVIEW_PHONE, locale = "de")
+@Composable
+private fun SeriesSeasonNothingFitsPreview() = SeriesPreview(
+    seasonWithDownload(SeasonDownload(DownloadState.NotDownloaded, missing = missingEpisodes)).copy(seasonFitting = 0),
     confirmingSeasonDownload = true,
 )
 

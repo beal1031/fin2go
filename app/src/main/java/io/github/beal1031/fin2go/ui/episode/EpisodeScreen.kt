@@ -264,6 +264,7 @@ private fun EpisodePreview(
                     AppTopBar(
                         userName = "sen",
                         profileImageUrl = PreviewImage.PROFILE.url,
+                        onOpenSettings = {},
                         onSignOut = {},
                         onBack = {},
                         onPicture = true,

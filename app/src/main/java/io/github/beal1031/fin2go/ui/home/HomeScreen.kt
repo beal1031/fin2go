@@ -254,7 +254,7 @@ private fun HomePreview(state: HomeState) {
             Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                 // In the app the top bar comes from AppNavigation; here it is added so it looks the same.
                 Column(modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
-                    AppTopBar(userName = "sen", profileImageUrl = PreviewImage.PROFILE.url, onSignOut = {})
+                    AppTopBar(userName = "sen", profileImageUrl = PreviewImage.PROFILE.url, onOpenSettings = {}, onSignOut = {})
                     HomeContent(
                         state = state,
                         onRetry = {},

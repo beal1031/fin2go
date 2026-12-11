@@ -53,6 +53,7 @@ val AppTopBarHeight = 56.dp
 
 /**
  * The bar at the top of the app: the title on the left, the round profile picture with its menu on the right.
+ * The menu opens the settings with [onOpenSettings] and signs out with [onSignOut].
  * It has no background, so a picture behind it stays visible.
  * Without [onBack], the Fin2Go wordmark is shown. With [onBack], a back arrow comes first, followed by [title] if given.
  * With [onPicture], the back arrow gets a dark round background, so it stays visible on a bright picture behind the bar.
@@ -62,6 +63,7 @@ val AppTopBarHeight = 56.dp
 fun AppTopBar(
     userName: String,
     profileImageUrl: String?,
+    onOpenSettings: () -> Unit,
     onSignOut: () -> Unit,
     modifier: Modifier = Modifier,
     title: String? = null,
@@ -129,7 +131,7 @@ fun AppTopBar(
                     // A little space between the picture and the menu.
                     offset = DpOffset(x = 0.dp, y = 8.dp),
                 ) {
-                    ProfileMenuItems(onSignOut = onSignOut, onClose = { menuOpen = false })
+                    ProfileMenuItems(onOpenSettings = onOpenSettings, onSignOut = onSignOut, onClose = { menuOpen = false })
                 }
             }
         }
@@ -146,7 +148,14 @@ fun AppTopBar(
 
 /** The entries of the profile menu. Separate, so the previews can show them. */
 @Composable
-private fun ProfileMenuItems(onSignOut: () -> Unit, onClose: () -> Unit) {
+private fun ProfileMenuItems(onOpenSettings: () -> Unit, onSignOut: () -> Unit, onClose: () -> Unit) {
+    DropdownMenuItem(
+        text = { Text(stringResource(R.string.settings)) },
+        onClick = {
+            onClose()
+            onOpenSettings()
+        },
+    )
     DropdownMenuItem(
         text = { Text(stringResource(R.string.sign_out)) },
         onClick = {
@@ -214,6 +223,7 @@ private fun AppTopBarPreview(
                         AppTopBar(
                             userName = "sen",
                             profileImageUrl = if (withPicture) PreviewImage.PROFILE.url else null,
+                            onOpenSettings = {},
                             onSignOut = {},
                             title = if (withBack && withTitle) stringResource(R.string.series) else null,
                             onBack = if (withBack) ({}) else null,
@@ -232,7 +242,7 @@ private fun AppTopBarPreview(
                                 shadowElevation = 3.dp,
                             ) {
                                 Column(modifier = Modifier.width(IntrinsicSize.Max).padding(vertical = 8.dp)) {
-                                    ProfileMenuItems(onSignOut = {}, onClose = {})
+                                    ProfileMenuItems(onOpenSettings = {}, onSignOut = {}, onClose = {})
                                 }
                             }
                         }

@@ -46,6 +46,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         // At each start: fetch series info that older downloads are still missing. Offline it fails quietly
         // and is tried again at the next start.
         viewModelScope.launch {
+            // Downloads whose file is gone, e.g. removed by hand, are forgotten.
+            DownloadRepository(application).removeMissing()
             DownloadRepository(application).fillMissingSeries()
             // The newest watched state of the downloads, for the case the phone goes offline.
             runCatching { OfflineLibrary(application).refreshFromServer() }

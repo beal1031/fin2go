@@ -123,4 +123,62 @@
 
     <!-- Crossed-out cloud in the top bar while the server cannot be reached; read out by screen readers -->
     <string name="offline">Offline, nëmmen Downloads</string>
+
+    <!-- Settings page, opened from the profile menu -->
+    <string name="settings">Astellungen</string>
+    <string name="settings_playback">Ofspillen</string>
+    <string name="settings_mode_strict">Nëmmen Downloads</string>
+    <string name="settings_mode_strict_text">Nëmmen erofgeluede Filmer an Episode kënne gespillt ginn.</string>
+    <string name="settings_mode_moderate">Fir d\'éischt eroflueden</string>
+    <string name="settings_mode_moderate_text">En Tipp start den Download, gespillt gëtt, wann en fäerdeg ass.</string>
+    <string name="settings_mode_off">Streaming</string>
+    <string name="settings_mode_off_text">Erofgeluede ginn bevorzugt, soss gëtt vum Server gespillt.</string>
+    <string name="settings_downloads">Downloads</string>
+    <string name="settings_mobile_data">Mobil Daten notzen</string>
+    <string name="settings_mobile_data_text">Och ouni WLAN eroflueden.</string>
+    <string name="settings_storage_limit">Späicherlimit</string>
+    <string name="settings_storage_limit_text">Ass et erreecht, gëtt näischt Neies gelueden.</string>
+    <string name="settings_auto_delete">Gekuckte automatesch läschen</string>
+    <string name="settings_auto_delete_text">Gekuckten Downloads ginn vum Handy geläscht.</string>
+    <!-- Storage of the downloads: used of the limit, and free space; e.g. 12 GB of 20 GB used · 87 GB free on the phone -->
+    <string name="settings_storage_usage">%1$s vun %2$s beluecht · %3$s fräi um Handy</string>
+    <!-- Shown when the limit is set below what is already downloaded; %1$s is e.g. 12 GB -->
+    <string name="settings_storage_blocked">%1$s sinn erofgelueden oder ginn grad gelueden. Fir e méi klengt Limit fir d\'éischt Downloads läschen.</string>
+    <string name="settings_manage_downloads">Downloads verwalten</string>
+
+    <!-- Page "Manage downloads", opened from the settings -->
+    <string name="downloads_empty">Op dësem Handy gëtt et keng Downloads.</string>
+    <!-- Number of downloaded episodes and their size, e.g. 3 episodes · 4.2 GB -->
+    <plurals name="downloads_episodes_size">
+        <item quantity="one">%1$d Episod · %2$s</item>
+        <item quantity="other">%1$d Episoden · %2$s</item>
+    </plurals>
+    <string name="downloads_delete_all">All Downloads läschen</string>
+    <string name="downloads_delete_all_title">All Downloads läschen?</string>
+    <!-- %1$s is the size of all downloads, e.g. 12 GB -->
+    <string name="downloads_delete_all_text">Alles Erofgeluedent gëtt vun dësem Handy geläscht, zesummen %1$s.</string>
+
+    <!-- Notification when a download does not start because the phone is too full; %1$s is the title, %2$s its size -->
+    <string name="download_no_space_title">Net genuch Späicher</string>
+    <string name="download_no_space_text">%1$s (%2$s) passt net méi op den Handy. Maach Plaz fräi oder läsch Downloads an den Astellungen.</string>
+    <!-- Below the storage bar while downloads still load; %1$s is e.g. 4.3 GB -->
+    <string name="settings_storage_pending">Dovun %1$s nach am Lueden</string>
+    <!-- Notification when the phone is full and the size of the file is unknown; %1$s is the title -->
+    <string name="download_no_space_text_unknown_size">%1$s passt net méi op den Handy. Maach Plaz fräi oder läsch Downloads an den Astellungen.</string>
+
+    <!-- Question when only some episodes of a season fit on the phone; %1$d fit of %2$d -->
+    <plurals name="download_season_partial_title">
+        <item quantity="one">Nëmmen %1$d vun %2$d Episoden passt</item>
+        <item quantity="other">Nëmmen %1$d vun %2$d Episoden passen</item>
+    </plurals>
+    <plurals name="download_season_partial_text">
+        <item quantity="one">Dës eng eroflueden? Fir déi aner ass um Handy keng Plaz.</item>
+        <item quantity="other">Dës %1$d eroflueden? Fir déi aner ass um Handy keng Plaz.</item>
+    </plurals>
+    <!-- When none of the episodes fits; %1$d is their number -->
+    <string name="download_season_none_title">Keng Plaz um Handy</string>
+    <plurals name="download_season_none_text">
+        <item quantity="one">D\'Episod passt net méi. Maach Plaz fräi oder läsch Downloads an den Astellungen.</item>
+        <item quantity="other">Keng vun den %1$d Episoden passt. Maach Plaz fräi oder läsch Downloads an den Astellungen.</item>
+    </plurals>
 </resources>

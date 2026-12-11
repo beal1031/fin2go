@@ -121,4 +121,62 @@
 
     <!-- Crossed-out cloud in the top bar while the server cannot be reached; read out by screen readers -->
     <string name="offline">Offline, nur Downloads</string>
+
+    <!-- Settings page, opened from the profile menu -->
+    <string name="settings">Einstellungen</string>
+    <string name="settings_playback">Wiedergabe</string>
+    <string name="settings_mode_strict">Nur Downloads</string>
+    <string name="settings_mode_strict_text">Nur heruntergeladene Filme und Folgen lassen sich abspielen.</string>
+    <string name="settings_mode_moderate">Erst herunterladen</string>
+    <string name="settings_mode_moderate_text">Ein Tipp startet den Download, abgespielt wird, wenn er fertig ist.</string>
+    <string name="settings_mode_off">Streaming</string>
+    <string name="settings_mode_off_text">Heruntergeladene werden bevorzugt, sonst wird vom Server abgespielt.</string>
+    <string name="settings_downloads">Downloads</string>
+    <string name="settings_mobile_data">Mobile Daten nutzen</string>
+    <string name="settings_mobile_data_text">Auch ohne WLAN herunterladen.</string>
+    <string name="settings_storage_limit">Speicherlimit</string>
+    <string name="settings_storage_limit_text">Ist es erreicht, wird nichts Neues geladen.</string>
+    <string name="settings_auto_delete">Gesehene automatisch löschen</string>
+    <string name="settings_auto_delete_text">Gesehene Downloads werden vom Handy entfernt.</string>
+    <!-- Storage of the downloads: used of the limit, and free space; e.g. 12 GB of 20 GB used · 87 GB free on the phone -->
+    <string name="settings_storage_usage">%1$s von %2$s belegt · %3$s frei am Handy</string>
+    <!-- Shown when the limit is set below what is already downloaded; %1$s is e.g. 12 GB -->
+    <string name="settings_storage_blocked">%1$s sind heruntergeladen oder werden gerade geladen. Für ein kleineres Limit erst Downloads löschen.</string>
+    <string name="settings_manage_downloads">Downloads verwalten</string>
+
+    <!-- Page "Manage downloads", opened from the settings -->
+    <string name="downloads_empty">Auf diesem Handy gibt es keine Downloads.</string>
+    <!-- Number of downloaded episodes and their size, e.g. 3 episodes · 4.2 GB -->
+    <plurals name="downloads_episodes_size">
+        <item quantity="one">%1$d Folge · %2$s</item>
+        <item quantity="other">%1$d Folgen · %2$s</item>
+    </plurals>
+    <string name="downloads_delete_all">Alle Downloads löschen</string>
+    <string name="downloads_delete_all_title">Alle Downloads löschen?</string>
+    <!-- %1$s is the size of all downloads, e.g. 12 GB -->
+    <string name="downloads_delete_all_text">Alles Heruntergeladene wird von diesem Handy gelöscht, zusammen %1$s.</string>
+
+    <!-- Notification when a download does not start because the phone is too full; %1$s is the title, %2$s its size -->
+    <string name="download_no_space_title">Nicht genug Speicher</string>
+    <string name="download_no_space_text">%1$s (%2$s) passt nicht mehr aufs Handy. Mach Platz frei oder lösche Downloads in den Einstellungen.</string>
+    <!-- Below the storage bar while downloads still load; %1$s is e.g. 4.3 GB -->
+    <string name="settings_storage_pending">Davon %1$s noch am Laden</string>
+    <!-- Notification when the phone is full and the size of the file is unknown; %1$s is the title -->
+    <string name="download_no_space_text_unknown_size">%1$s passt nicht mehr aufs Handy. Mach Platz frei oder lösche Downloads in den Einstellungen.</string>
+
+    <!-- Question when only some episodes of a season fit on the phone; %1$d fit of %2$d -->
+    <plurals name="download_season_partial_title">
+        <item quantity="one">Nur %1$d von %2$d Folgen passt</item>
+        <item quantity="other">Nur %1$d von %2$d Folgen passen</item>
+    </plurals>
+    <plurals name="download_season_partial_text">
+        <item quantity="one">Diese eine laden? Für die anderen ist auf dem Handy kein Platz.</item>
+        <item quantity="other">Diese %1$d laden? Für die anderen ist auf dem Handy kein Platz.</item>
+    </plurals>
+    <!-- When none of the episodes fits; %1$d is their number -->
+    <string name="download_season_none_title">Kein Platz auf dem Handy</string>
+    <plurals name="download_season_none_text">
+        <item quantity="one">Die Folge passt nicht mehr. Mach Platz frei oder lösche Downloads in den Einstellungen.</item>
+        <item quantity="other">Keine der %1$d Folgen passt. Mach Platz frei oder lösche Downloads in den Einstellungen.</item>
+    </plurals>
 </resources>

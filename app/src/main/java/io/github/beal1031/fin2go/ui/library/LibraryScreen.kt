@@ -168,6 +168,7 @@ private fun LibraryPreview(type: LibraryType, state: LibraryState) {
                     AppTopBar(
                         userName = "sen",
                         profileImageUrl = PreviewImage.PROFILE.url,
+                        onOpenSettings = {},
                         onSignOut = {},
                         title = stringResource(type.title),
                         onBack = {},

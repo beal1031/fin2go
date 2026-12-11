@@ -3,6 +3,7 @@ package io.github.beal1031.fin2go.ui.episode
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.beal1031.fin2go.data.download.DownloadLabel
 import io.github.beal1031.fin2go.data.download.DownloadRepository
 import io.github.beal1031.fin2go.data.download.DownloadState
 import io.github.beal1031.fin2go.data.media.EpisodePageDetails
@@ -36,7 +37,18 @@ class EpisodeViewModel(application: Application, private val episodeId: String) 
     val download: StateFlow<DownloadState> = downloads.state(episodeId)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), DownloadState.NotDownloaded)
 
-    fun startDownload() = downloads.start(episodeId)
+    fun startDownload() {
+        val details = state.value.details
+        val label = DownloadLabel(
+            title = details?.episode?.title.orEmpty(),
+            seriesId = details?.seriesId,
+            seriesTitle = details?.seriesTitle,
+            season = details?.episode?.seasonNumber,
+            episode = details?.episode?.episodeNumber,
+            sizeBytes = details?.episode?.sizeBytes,
+        )
+        downloads.start(episodeId, label)
+    }
 
     fun cancelDownload() {
         viewModelScope.launch { downloads.cancel(episodeId) }
